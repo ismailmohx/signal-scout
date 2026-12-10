@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a25">
+  <meta name="description" content="Map signal dead zones and find better connected paths around your campus or neighbourhood.">
+  <title>Signal Scout — map the gaps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Signal Scout home"><span class="brand-mark">S<span>·</span></span><span>signal<span class="brand-light">scout</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> COMMUNITY SIGNAL MAP <span class="top-sep">/</span> BETA</div>
+    <button class="text-button" id="about-button">About the project <span aria-hidden="true">↗</span></button>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <div class="eyebrow"><span>01</span> YOUR AREA, BETTER CONNECTED</div>
+      <h1>Find the signal.<br><em>Map the gaps.</em></h1>
+      <p class="intro-copy">A community-built map of where Wi-Fi and mobile signal actually work. Drop a quick reading. Help someone find a better spot.</p>
+      <div class="privacy-pill"><span class="lock-icon">▣</span> Your reports stay on this device</div>
+    </section>
+
+    <section class="workspace" aria-label="Signal map and reports">
+      <aside class="sidebar">
+        <div class="panel-head"><div><span class="eyebrow">FIELD NOTES</span><h2>Signal reports</h2></div><span class="report-count" id="report-count">00</span></div>
+        <p class="panel-copy">Tap anywhere on the map to pin a reading.</p>
+        <div class="filters" role="group" aria-label="Filter reports by network">
+          <button class="filter active" data-filter="all">All <span id="count-all">0</span></button>
+          <button class="filter" data-filter="Wi-Fi">Wi-Fi <span id="count-wifi">0</span></button>
+          <button class="filter" data-filter="Mobile">Mobile <span id="count-mobile">0</span></button>
+        </div>
+        <div class="report-list" id="report-list" aria-live="polite"></div>
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span>↳</span><span>Private by design. No accounts, no uploads. Your map is saved in this browser.</span></div>
+          <button class="clear-button" id="clear-button" hidden>Clear my reports</button>
+        </div>
+      </aside>
+
+      <div class="map-column">
+        <div class="map-toolbar"><div class="map-status"><span class="live-dot"></span><span id="map-status">MAP READY</span></div><button class="locate-button" id="locate-button"><span aria-hidden="true">◎</span> Find my location</button></div>
+        <div id="map" role="application" aria-label="Interactive map. Click to place a signal report."></div>
+        <div class="map-legend"><span><i class="legend-dot good"></i> Strong</span><span><i class="legend-dot mid"></i> Patchy</span><span><i class="legend-dot weak"></i> Weak / none</span><span class="legend-hint">Click the map to add a report</span></div>
+      </div>
+    </section>
+    <footer><span>BUILT FOR BETTER CONNECTIONS</span><span>OPEN SOURCE <b>·</b> COMMUNITY POWERED</span></footer>
+  </main>
+
+  <dialog id="report-dialog" class="report-dialog">
+    <form id="report-form" method="dialog">
+      <div class="dialog-top"><span class="eyebrow">NEW FIELD NOTE</span><button type="button" class="close-button" id="close-dialog" aria-label="Close">×</button></div>
+      <h2>How's the signal here?</h2><p class="dialog-location" id="dialog-location"></p>
+      <label class="field-label" for="network">Network type</label>
+      <div class="segmented"><label><input type="radio" name="network" value="Wi-Fi" checked><span>◉ &nbsp;Wi-Fi</span></label><label><input type="radio" name="network" value="Mobile"><span>▥ &nbsp;Mobile</span></label></div>
+      <label class="field-label" for="strength">Signal strength <span id="strength-label">3 · Patchy</span></label>
+      <div class="strength-wrap"><input id="strength" name="strength" type="range" min="0" max="5" value="3"><div class="range-labels"><span>None</span><span>Strong</span></div></div>
+      <label class="field-label" for="note">Quick note <span class="optional">OPTIONAL</span></label>
+      <input class="note-input" id="note" name="note" maxlength="90" placeholder="e.g. works by the window">
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="submit-button" type="submit">Save this reading <span>↗</span></button>
+      <p class="dialog-footnote">This report is saved only in your browser.</p>
+    </form>
+  </dialog>
+  <dialog id="about-dialog" class="report-dialog about-dialog"><div class="dialog-top"><span class="eyebrow">THE IDEA</span><button type="button" class="close-button" id="close-about" aria-label="Close">×</button></div><h2>Connectivity is a place problem.</h2><p class="about-copy">Signal Scout turns quick, anonymous readings into a map of the places people can actually get online. Over time, shared reports could reveal dead zones, reliable study spots, and better connected routes.</p><div class="about-card"><span>THIS VERSION</span><p>Runs entirely in your browser. Reports are stored on your device and are not uploaded anywhere yet.</p></div><a class="repo-link" href="https://github.com/" target="_blank" rel="noreferrer">Made to be open source ↗</a></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
