@@ -4,7 +4,7 @@
 
 ## Live demo
 
-Enable GitHub Pages in the repository settings (Settings → Pages → Deploy from a branch → `main` / root). The site uses Leaflet and OpenStreetMap tiles, so it needs an internet connection.
+Open the [live Signal Scout demo](https://ismailmohx.github.io/signal-scout/). It uses Leaflet and OpenStreetMap tiles, so it needs an internet connection.
 
 ## Explore the demo
 
@@ -35,5 +35,6 @@ Reports are saved only in the current browser; people cannot see one another's s
 ## Stack
 
 Vanilla HTML, CSS, and JavaScript; [Leaflet](https://leafletjs.com/) for maps; OpenStreetMap tiles. No build step or account required.
+
 
 
