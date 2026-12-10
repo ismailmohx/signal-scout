@@ -1,35 +1,39 @@
 # Signal Scout
 
-**Find the signal. Map the gaps.** Signal Scout is a small community mapping project for recording where Wi-Fi and mobile signal are strong, patchy, or missing.
+**Find the signal. Map the gaps.** Signal Scout is a privacy-first mapping prototype for exploring where Wi-Fi and mobile signal are strong, patchy, or missing.
 
-## Try it
+## Live demo
 
-Open `index.html` in a browser, or publish this repository with GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder). The map tiles and Leaflet library load from the internet.
+Enable GitHub Pages in the repository settings (Settings → Pages → Deploy from a branch → `main` / root). The site uses Leaflet and OpenStreetMap tiles, so it needs an internet connection.
 
-1. Select **Find my location** (optional; the browser asks for permission), or pan to an area yourself.
-2. Tap the map to place a pin.
-3. Choose Wi-Fi or mobile, rate the signal, and save a short note if useful.
-4. Use the filters to compare network types.
+## Explore the demo
 
-## What makes it useful
+1. The map opens with **simulated sample pins** so you can explore immediately. They are examples, not real signal readings.
+2. Toggle **Signal field** to show an interpolated estimate between nearby readings. Pin strength is weighted by distance, and shading fades where readings are farther away.
+3. Toggle **Hide samples** to clear the example points.
+4. Tap the map to record your own Wi-Fi or mobile reading. Browser location is optional.
+5. Filter by network type to compare readings.
 
-- Quick, human-readable signal reports tied to a place.
-- Separate Wi-Fi and mobile readings, with report age visible so old readings are easy to spot.
-- Privacy-first prototype: reports stay in browser storage and are never uploaded.
-- Works as a static site, so it can be hosted free on GitHub Pages.
+## What makes it interesting
+
+- A simple inverse-distance-weighted signal estimate turns sparse readings into an interpretable coverage surface.
+- Sample data is clearly marked so a demo never masquerades as real community measurements.
+- Personal reports stay in browser storage. There are no accounts or uploads; your location and reports stay in this browser.
+- Static HTML, CSS, and JavaScript keep the prototype easy to inspect and host.
 
 ## Current limits
 
-This first version stores reports only in the current browser. Other people cannot see them yet. Browser location requires permission and a secure context (GitHub Pages uses HTTPS). The base map comes from OpenStreetMap; see its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) before scaling traffic.
+Reports are saved only in the current browser; people cannot see one another's submissions yet. The signal field is an estimate, not a physical propagation model or a replacement for measurements. Browser location requires permission and a secure context (GitHub Pages uses HTTPS). Read the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) before scaling traffic.
 
-## Ideas for the next version
+## Next steps
 
-- Opt-in shared reports with approximate locations and automatic expiry.
-- A time slider to see how signal changes through the day.
-- A connected-route finder that avoids reported dead zones.
-- Device-assisted readings, with clear consent and support for different phones.
+- Add opt-in shared reports with approximate locations and automatic expiry.
+- Compare coverage by time of day and signal type.
+- Find connected routes that avoid reported dead zones.
+- Explore device-assisted readings with clear consent and support for different phones.
 
 ## Stack
 
 Vanilla HTML, CSS, and JavaScript; [Leaflet](https://leafletjs.com/) for maps; OpenStreetMap tiles. No build step or account required.
+
 
