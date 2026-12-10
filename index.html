@@ -30,7 +30,7 @@
     <section class="workspace" aria-label="Signal map and reports">
       <aside class="sidebar">
         <div class="panel-head"><div><span class="eyebrow">FIELD NOTES</span><h2>Signal reports</h2></div><span class="report-count" id="report-count">00</span></div>
-        <p class="panel-copy">Tap anywhere on the map to pin a reading.</p>
+        <p class="panel-copy">Tap the map to add your own reading. Sample pins are simulated.</p>
         <div class="filters" role="group" aria-label="Filter reports by network">
           <button class="filter active" data-filter="all">All <span id="count-all">0</span></button>
           <button class="filter" data-filter="Wi-Fi">Wi-Fi <span id="count-wifi">0</span></button>
@@ -44,9 +44,9 @@
       </aside>
 
       <div class="map-column">
-        <div class="map-toolbar"><div class="map-status"><span class="live-dot"></span><span id="map-status">MAP READY</span></div><button class="locate-button" id="locate-button"><span aria-hidden="true">◎</span> Find my location</button></div>
+        <div class="map-toolbar"><div class="map-status"><span class="live-dot"></span><span id="map-status">8 SAMPLE · 0 YOUR</span></div><div class="map-actions"><button class="field-button active" id="field-button" aria-pressed="true"><span aria-hidden="true">◌</span> Signal field</button><button class="demo-button" id="demo-button" aria-pressed="true">Hide samples</button><button class="locate-button" id="locate-button"><span aria-hidden="true">◎</span> Find my location</button></div></div>
         <div id="map" role="application" aria-label="Interactive map. Click to place a signal report."></div>
-        <div class="map-legend"><span><i class="legend-dot good"></i> Strong</span><span><i class="legend-dot mid"></i> Patchy</span><span><i class="legend-dot weak"></i> Weak / none</span><span class="legend-hint">Click the map to add a report</span></div>
+        <div class="map-legend"><span><i class="legend-dot good"></i> Strong</span><span><i class="legend-dot mid"></i> Patchy</span><span><i class="legend-dot weak"></i> Weak / none</span><span class="legend-hint">Shading estimates between nearby readings</span></div>
       </div>
     </section>
     <footer><span>BUILT FOR BETTER CONNECTIONS</span><span>OPEN SOURCE <b>·</b> COMMUNITY POWERED</span></footer>
@@ -67,10 +67,11 @@
       <p class="dialog-footnote">This report is saved only in your browser.</p>
     </form>
   </dialog>
-  <dialog id="about-dialog" class="report-dialog about-dialog"><div class="dialog-top"><span class="eyebrow">THE IDEA</span><button type="button" class="close-button" id="close-about" aria-label="Close">×</button></div><h2>Connectivity is a place problem.</h2><p class="about-copy">Signal Scout turns quick, anonymous readings into a map of the places people can actually get online. Over time, shared reports could reveal dead zones, reliable study spots, and better connected routes.</p><div class="about-card"><span>THIS VERSION</span><p>Runs entirely in your browser. Reports are stored on your device and are not uploaded anywhere yet.</p></div><a class="repo-link" href="https://github.com/" target="_blank" rel="noreferrer">Made to be open source ↗</a></dialog>
+  <dialog id="about-dialog" class="report-dialog about-dialog"><div class="dialog-top"><span class="eyebrow">THE IDEA</span><button type="button" class="close-button" id="close-about" aria-label="Close">×</button></div><h2>Connectivity is a place problem.</h2><p class="about-copy">Signal Scout turns quick readings into a map of where connectivity works. Its signal field estimates strength between nearby pins, helping make likely dead zones visible.</p><div class="about-card"><span>DEMO MODE</span><p>Green, amber, and coral shading is an estimate from nearby readings. Sample pins are simulated; only your own readings are saved in this browser.</p></div><a class="repo-link" id="repo-link" href="https://github.com/ismailmohx/signal-scout" target="_blank" rel="noreferrer">Explore the open-source code ↗</a></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script src="app.js"></script>
 </body>
 </html>
+
 
